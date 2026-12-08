@@ -10,7 +10,7 @@ const allowed = {
   digital_stage: new Set(['social', 'brochure', 'commerce', 'integrated']),
   leaks: new Set(['visibility', 'trust', 'conversion', 'operations', 'measurement', 'automation']),
   primary_goal: new Set(['qualified-leads', 'direct-revenue', 'export-demand', 'booking', 'efficiency', 'clarity']),
-  locale: new Set(['en', 'sq', 'mk', 'sr']),
+  locale: new Set(['en', 'sq', 'mk', 'sr', 'ro', 'bg']),
 };
 
 function reply(status, body) {
@@ -44,11 +44,42 @@ async function enforceRateLimit(env, ip) {
   return true;
 }
 
+const CRM_TIMEOUT_MS = 5_000;
+
+function logCrmOutcome(outcome, status) {
+  const event = { event: 'diagnostic.crm_forward', outcome };
+  if (typeof status === 'number') event.status = status;
+  // Avoid logging the lead, webhook URL, credentials, response body, or error text.
+  if (outcome === 'delivered' || outcome === 'not_configured') console.info(event);
+  else console.warn(event);
+}
+
 async function forwardToCrm(env, payload) {
-  if (!env.LEAD_WEBHOOK_URL) return;
+  if (!env.LEAD_WEBHOOK_URL) {
+    logCrmOutcome('not_configured');
+    return;
+  }
+
   const headers = { 'content-type': 'application/json' };
   if (env.LEAD_WEBHOOK_SECRET) headers.authorization = `Bearer ${env.LEAD_WEBHOOK_SECRET}`;
-  await fetch(env.LEAD_WEBHOOK_URL, { method: 'POST', headers, body: JSON.stringify(payload) });
+  const signal = AbortSignal.timeout(CRM_TIMEOUT_MS);
+  try {
+    const response = await fetch(env.LEAD_WEBHOOK_URL, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(payload),
+      redirect: 'manual',
+      signal,
+    });
+    if (!response.ok) {
+      logCrmOutcome('http_error', response.status);
+      return;
+    }
+
+    logCrmOutcome('delivered');
+  } catch {
+    logCrmOutcome(signal.aborted ? 'timeout' : 'network_error');
+  }
 }
 
 export async function onRequestPost(context) {
@@ -134,7 +165,7 @@ export async function onRequestPost(context) {
     lead.user_agent, JSON.stringify(lead)
   ).run();
 
-  context.waitUntil(forwardToCrm(env, { event: 'qct.diagnostic.submitted', lead }).catch(() => undefined));
+  context.waitUntil(forwardToCrm(env, { event: 'qct.diagnostic.submitted', lead }));
   return reply(201, { ok: true, id: lead.id });
 }
 
