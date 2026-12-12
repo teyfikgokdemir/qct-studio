@@ -63,3 +63,20 @@ test('fails safely when production storage is not configured', async () => {
   assert.equal(response.status, 503);
   assert.equal((await response.json()).error, 'lead_storage_not_configured');
 });
+
+for (const locale of ['ro', 'bg']) {
+  test(`stores diagnostic leads from the ${locale} form`, async () => {
+    const { db, capture } = databaseCapture();
+    const source_path = `/${locale}/regional-growth-diagnostic/`;
+    const response = await onRequestPost({
+      request: request({ ...validLead, locale, source_path }),
+      env: { LEADS_DB: db },
+      waitUntil() {},
+    });
+    assert.deepEqual(await response.json(), { ok: true, id: capture.values[0] });
+    assert.equal(response.status, 201);
+    assert.match(capture.sql, /INSERT INTO diagnostic_leads/);
+    assert.ok(capture.values.includes(locale));
+    assert.ok(capture.values.includes(source_path));
+  });
+}

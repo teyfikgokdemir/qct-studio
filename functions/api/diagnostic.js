@@ -10,7 +10,7 @@ const allowed = {
   digital_stage: new Set(['social', 'brochure', 'commerce', 'integrated']),
   leaks: new Set(['visibility', 'trust', 'conversion', 'operations', 'measurement', 'automation']),
   primary_goal: new Set(['qualified-leads', 'direct-revenue', 'export-demand', 'booking', 'efficiency', 'clarity']),
-  locale: new Set(['en', 'sq', 'mk', 'sr']),
+  locale: new Set(['en', 'sq', 'mk', 'sr', 'ro', 'bg']),
 };
 
 function reply(status, body) {
