@@ -1,37 +1,43 @@
-# QCT Studio — Astro site
+# QCT Studio
 
-## Güncel çalışma bilgisi — 5 Kasım 2026
+Multilingual Astro website for QCT Studio's web engineering, headless commerce and regional growth services.
 
-Aşağıdaki WordPress taşıma notları tarihsel bağlamdır; güncel kurulum veya yayın talimatı olarak kullanılmamalıdır.
+- Production: https://qctstudio.com/
+- Runtime: static Astro on Cloudflare Pages, with Cloudflare Functions for server-side diagnostic flows
+- Locales: English (`/`), Albanian (`/sq/`), Macedonian (`/mk/`), Serbian (`/sr/`), Romanian (`/ro/`) and Bulgarian (`/bg/`)
+- Node.js: 22 or newer, using the committed npm lockfile
 
-- Yayınlanan altı dil: EN `/`, SQ `/sq/`, MK `/mk/`, SR `/sr/`, RO `/ro/`, BG `/bg/`.
-- QCT Studio, QCTONE ekosisteminin teknik mimari ve dijital sistemler çalışma alanıdır. Ortak ekosistem üyeliği müşteri ilişkisini kanıtlamaz.
-- Güncel derleme: 211 HTML dosyası, 192 sitemap URL’si. Sayılar 5 Kasım kontrolüne aittir.
-- Node.js 22 ve kilit dosyasıyla `npm ci`, ardından `npm run build` kullanın.
-- Analitik kontrolü: `npm run check:analytics`.
-- Backend testleri: `node --test tests/diagnostic-function.test.mjs`.
-- Tarayıcı testleri: `npx playwright install chromium`, ardından `npx playwright test`.
-- Değişiklikler ayrı dal ve PR üzerinden yürütülür; CI, responsive QA ve üretim doğrulaması ayrı değerlendirilir. Depoyu başka proje dosyalarıyla değiştirmeyin, doğrudan main’e push yapmayın.
-- Formun üretimde kayıt alması için depolama binding’i gerekir; statik derleme bunu kanıtlamaz.
+## Architecture
 
-## Durum (bu paketle birlikte)
+- `src/pages/`: localized routes and market/insight pages
+- `src/components/`: shared design system and page sections
+- `src/i18n/`: locale dictionaries and routing contracts
+- `functions/`: Cloudflare server-side endpoints
+- `tests/`: function tests and Playwright browser/regression suites
+- `scripts/audit-*.mjs`: translation, metadata, generated HTML and locale-parity checks
 
-**Ana sayfa (Header, Hero, Problem, Services, Process, Work, FinalCta, Contact, Footer): gerçek WP temasından birebir taşındı.**
-- Tüm metinler, sınıf isimleri (`.qct-hero`, `.qct-signal-room`, `.qct-service-card` vb.) orijinal `qct-balkan-premium` temasıyla birebir aynı.
-- CSS (`base.css`, `components.css`, `home.css`, `pages.css`, `services.css`, `animations.css`, `utilities.css`) ve JS (`main.js`, `animations.js`) dosyaları olduğu gibi `public/styles/` ve `public/scripts/` altına kopyalandı.
-- Çoklu dil (EN/SQ/MK/SR) mevcut `src/i18n/` sözlük sistemi üzerinden çalışıyor — gerçek WP içeriğiyle eşleşen çeviriler zaten mevcuttu, üzerine dokunulmadı.
-- `npm run build` ile 56 sayfa hatasız derleniyor, test edildi.
+Canonical URLs, reciprocal hreflang links, sitemap entries and structured data are generated from the published route model. A missing translation must not create a fabricated alternate URL.
 
-**İç sayfalar (About, Services detay, Contact, Careers, Legal sayfaları — `AboutPage.astro`, `ServicePage.astro`, `LegalPage.astro` vb.): henüz gerçek temaya taşınmadı.**
-- Bu sayfalar `.qct-svc-*`, `.qct-btn` gibi WP temasında **var olmayan** sınıf isimleri kullanıyor — yani gerçek CSS'te bu sınıflar için stil tanımı yok, sayfalar büyük ölçüde stilsiz görünecek.
-- Metin içerikleri makul/marka diline uygun görünüyor ama gerçek WP kaynağıyla birebir karşılaştırılmadı.
-- Bu sayfaları ana sayfayla aynı yöntemle (gerçek `page-*.php` şablonlarından birebir taşıma) sıradaki adımda düzeltmemiz lazım.
+## Commands
 
-## Nasıl kurulur
-1. Bu klasörün tüm içeriğini mevcut `qct-studio` proje klasörünün üzerine kopyala (üzerine yazma / birleştirme).
-2. `npm install`
-3. `npm run dev` → `localhost:4321` üzerinde ana sayfayı kontrol et.
-4. Sorunsuzsa `git add . && git commit -m "ana sayfa gerçek temaya taşındı" && git push`, Cloudflare otomatik deploy edecek.
+```bash
+npm ci
+npm run dev
+npm run validate
+npm run test:browser
+npm run check:analytics
+```
 
-## Sıradaki adım
-İç sayfaları (`/about/`, `/services/`, `/contact/`, `/website-design/` vb.) aynı "gerçek PHP şablonundan birebir taşı" yöntemiyle sırayla düzeltmek — ana sayfada izlediğimiz yöntemin devamı.
+`npm run validate` runs analytics configuration checks, the diagnostic function tests and the full production build with its content/metadata/HTML audits. Browser tests use Playwright and start the local Astro server through `playwright.config.ts`.
+
+## CI and production verification
+
+Pull requests run build validation, responsive browser QA and the dependency security audit. Cloudflare Pages deployment and the post-deployment production verification are separate checks; a successful static build alone does not prove that storage bindings or production integrations are healthy.
+
+## Performance claims
+
+The interface uses performance targets, not guarantees. Lighthouse and Core Web Vitals vary by route, device, network and measurement period. “Static-first” describes the delivery architecture; any public performance result should include its date, tested URL, device profile and measurement source.
+
+## Change policy
+
+Keep locale parity, accessibility, consent/analytics behavior and diagnostic data handling intact. Use a focused branch and pull request; do not push directly to `main` or treat preview behavior as production evidence.
