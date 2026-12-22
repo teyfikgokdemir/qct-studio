@@ -15,6 +15,4 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run check:analytics
-      - run: node --test tests/diagnostic-function.test.mjs
-      - run: npm run build
+      - run: npm run validate

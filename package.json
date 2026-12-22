@@ -15,7 +15,11 @@
     "audit:html": "node scripts/audit-built-html.mjs",
     "indexnow:submit": "node scripts/indexnow-submit.mjs",
     "check:analytics": "node scripts/check-analytics.mjs",
-    "audit:locale-parity": "node scripts/audit-locale-parity.mjs"
+    "audit:locale-parity": "node scripts/audit-locale-parity.mjs",
+    "test:functions": "node --test tests/diagnostic-function.test.mjs",
+    "test:browser": "playwright test",
+    "test": "npm run test:functions",
+    "validate": "npm run check:analytics && npm run test:functions && npm run build"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.4",
