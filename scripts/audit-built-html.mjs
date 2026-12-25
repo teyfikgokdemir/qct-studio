@@ -342,6 +342,13 @@ for (const file of htmlFiles) {
       continue;
     }
 
+    if (['wa.me', 'api.whatsapp.com', 'web.whatsapp.com'].includes(url.hostname)) {
+      const target = url.hostname === 'wa.me' ? url.pathname.slice(1) : url.searchParams.get('phone');
+      if (target !== '908502410889' || !url.searchParams.get('text')?.includes('qctstudio.com')) {
+        errors.push(`${file}: WhatsApp contact must target the approved number and preserve its site source: ${href}.`);
+      }
+    }
+
     if (url.origin !== SITE) continue;
     internalLinks += 1;
     if (!localPageExists(url.pathname)) {
