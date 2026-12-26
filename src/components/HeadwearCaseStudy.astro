@@ -266,7 +266,6 @@ const c = copy[lang as keyof typeof copy] ?? copy.en;
         <div class="qct-case__grid">
           {c.items.map(([title, text], index) => (
             <article>
-              <span>0{index + 1}</span>
               <h3>{title}</h3>
               <p>{text}</p>
             </article>
@@ -329,7 +328,7 @@ const c = copy[lang as keyof typeof copy] ?? copy.en;
   .qct-case__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 3rem; background: rgba(23, 21, 26, .16); border: 1px solid rgba(23, 21, 26, .16); }
   .qct-case__grid article { min-height: 260px; padding: clamp(1.5rem, 3vw, 2.5rem); background: #0c0e14; border: 1px solid rgba(255, 255, 255, 0.08); }
   .qct-case__grid span { color: #00f5a0; font-weight: 800; }
-  .qct-case__grid h3 { margin: 2.5rem 0 .75rem; font-size: clamp(1.5rem, 2.4vw, 2.25rem); }
+  .qct-case__grid h3 { margin: .5rem 0 .75rem; font-size: clamp(1.5rem, 2.4vw, 2.25rem); }
   .qct-case__grid p { max-width: 520px; color: #656066; line-height: 1.65; }
   .qct-case__scope { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(23, 21, 26, .18); }
   .qct-case__scope li { padding: 1rem 0; border-bottom: 1px solid rgba(23, 21, 26, .18); font-weight: 750; }

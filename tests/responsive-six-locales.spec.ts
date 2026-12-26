@@ -83,3 +83,28 @@ for (const lang of locales) {
     });
   }
 }
+
+for (const lang of locales) {
+  test(`${lang}: approved 3D layout, aligned pricing and intact calculator`, async ({ page }) => {
+    await page.setViewportSize({width:390,height:844});
+    await gotoPageReady(page, `http://127.0.0.1:4321${localPath(lang)}`);
+    await expect(page.locator('#journey')).toHaveCount(1);
+    await expect(page.locator('#stage-hint')).toHaveCount(0);
+    await expect(page.locator('.hud-step-num')).toHaveCount(0);
+    await expect(page.locator('[data-rack-target]')).toHaveCount(5);
+    await expect(page.locator('[data-model]')).toHaveCount(1);
+    const service = page.locator('[data-estimator-service]');
+    await service.selectOption('3');
+    await page.locator('[data-estimator-scope]').selectOption('2');
+    await expect(page.locator('[data-campaign-price]')).toContainText('640');
+    await expect(page.locator('[data-model]')).toHaveAttribute('data-scale','2');
+    await expect(page.locator('[data-model]')).toHaveAttribute('data-theme','3');
+    const positions = await page.locator('.benchmark-card').evaluateAll(cards=>cards.map(c=>Array.from(c.querySelectorAll('.metric-row__val'),v=>Math.round(v.getBoundingClientRect().left))));
+    for (const xs of positions) expect(new Set(xs).size).toBe(1);
+    await page.goto(`http://127.0.0.1:4321${localPath(lang,'/pricing/')}`);
+    await expect(page.locator('.extra-row')).toHaveCount(8);
+    const xs = await page.locator('.extra-row strong').evaluateAll(rows=>rows.map(r=>Math.round(r.getBoundingClientRect().left)));
+    expect(new Set(xs).size).toBe(1);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(()=>document.documentElement.clientWidth)+1);
+  });
+}

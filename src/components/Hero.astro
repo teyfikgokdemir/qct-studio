@@ -225,7 +225,7 @@ const copy = {
 };
 ---
 
-<section class="hero-elite" aria-labelledby="qct-hero-title">
+<section id="intro" class="hero-elite actual-hero" aria-labelledby="qct-hero-title">
   <!-- Subtle technical grid background -->
   <div class="hero-elite__grid-bg" aria-hidden="true"></div>
 
@@ -240,10 +240,10 @@ const copy = {
       </div>
 
       <!-- Main Headline -->
-      <h1 id="qct-hero-title" class="hero-elite__heading">
+      <h2 id="qct-hero-title" class="hero-elite__heading">
         <span class="hero-elite__heading-main">{copy.titleA}</span>
         <span class="hero-elite__heading-accent">{copy.titleB}</span>
-      </h1>
+      </h2>
 
       <p class="hero-elite__lead">{copy.lead}</p>
 
@@ -320,19 +320,16 @@ const copy = {
         <!-- Architecture Pipeline Flow -->
         <div class="hud-pipeline">
           <div class="hud-pipeline__step">
-            <span class="hud-step-num">01</span>
             <span class="hud-step-title">{copy.website}</span>
             <span class="hud-step-meta">Static + Island</span>
           </div>
           <div class="hud-pipeline__arrow" aria-hidden="true">→</div>
           <div class="hud-pipeline__step">
-            <span class="hud-step-num">02</span>
             <span class="hud-step-title">{copy.search}</span>
             <span class="hud-step-meta">GEO & JSON-LD</span>
           </div>
           <div class="hud-pipeline__arrow" aria-hidden="true">→</div>
           <div class="hud-pipeline__step hud-pipeline__step--accent">
-            <span class="hud-step-num">03</span>
             <span class="hud-step-title">{copy.commerce}</span>
             <span class="hud-step-meta">WhatsApp & Direct</span>
           </div>

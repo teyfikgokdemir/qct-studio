@@ -6,7 +6,7 @@ const { lang } = Astro.props;
 const labels = insightLabels[lang];
 const url = (path: string) => getLocalizedUrl(lang, path);
 ---
-<section class="qct-section qct-insights-preview qct-insights-elite" aria-labelledby="qct-insights-title">
+<section id="insights" class="qct-section qct-insights-preview qct-insights-elite" aria-labelledby="qct-insights-title">
   <div class="container">
     <div class="qct-section__header qct-section__header--split">
       <div>
@@ -21,8 +21,9 @@ const url = (path: string) => getLocalizedUrl(lang, path);
       </a>
     </div>
     <div class="qct-insights-preview__grid elite-insights-grid">
-      {insights.slice(0, 6).map((article) => (
+      {insights.slice(0, 6).map((article, i) => (
         <article class="elite-insight-card">
+<div class={'journal-art ja-'+i} aria-hidden="true"><div class="j-grid"></div><div class="j-halo"></div><div class="j-sculpture"><i></i><i></i><i></i><i></i><i></i></div></div>
           <div class="insight-top">
             <span class="insight-cat">{article.category}</span>
             <span class="insight-date">{article.publishedAt}</span>
