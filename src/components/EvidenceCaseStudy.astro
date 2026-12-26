@@ -42,15 +42,15 @@ const articleSchema = {
       <figure class="case-visual"><img src={study.image} width="1600" height="1000" alt={`${study.brand} current public website capture`} loading="eager" fetchpriority="high" /><figcaption><span>LIVE / PUBLIC</span><b>{ui.observation}</b></figcaption></figure>
     </section>
 
-    <section class="case-verification"><div><span>01</span><b>{c.status}</b><p>{c.statusText}</p></div><div><span>02</span><b>{c.role}</b><p>{c.roleText}</p></div></section>
+    <section class="case-verification"><div><b>{c.status}</b><p>{c.statusText}</p></div><div><b>{c.role}</b><p>{c.roleText}</p></div></section>
 
-    <section class="case-section case-snapshot"><div class="case-section-label" data-reveal><span>01</span><i></i><b>{c.snapshot}</b></div><div class="case-snapshot-grid"><div data-reveal><h2>{c.snapshot}</h2><p>{c.snapshotText}</p></div><div data-reveal><h3>{c.observedTitle}</h3><ul>{c.observed.map((item)=><li><i>✓</i>{item}</li>)}</ul></div></div></section>
+    <section class="case-section case-snapshot"><div class="case-section-label" data-reveal><i></i><b>{c.snapshot}</b></div><div class="case-snapshot-grid"><div data-reveal><h2>{c.snapshot}</h2><p>{c.snapshotText}</p></div><div data-reveal><h3>{c.observedTitle}</h3><ul>{c.observed.map((item)=><li><i>✓</i>{item}</li>)}</ul></div></div></section>
 
-    <section id="system" class="case-section case-system"><div class="case-section-label" data-reveal><span>02</span><i></i><b>SYSTEM</b></div><h2 data-reveal>{c.systemTitle}</h2><div class="case-system-grid">{c.system.map(([title,text],index)=><article data-reveal><span>0{index+1}</span><h3>{title}</h3><p>{text}</p><i>↘</i></article>)}</div></section>
+    <section id="system" class="case-section case-system"><div class="case-section-label" data-reveal><i></i><b>SYSTEM</b></div><h2 data-reveal>{c.systemTitle}</h2><div class="case-system-grid">{c.system.map(([title,text],index)=><article data-reveal><h3>{title}</h3><p>{text}</p><i>↘</i></article>)}</div></section>
 
-    <section class="case-section case-limits"><div class="case-section-label" data-reveal><span>03</span><i></i><b>{ui.boundary}</b></div><div class="case-limits-grid"><h2 data-reveal>{c.limitsTitle}</h2><ol>{c.limits.map((item,index)=><li data-reveal><span>0{index+1}</span><p>{item}</p></li>)}</ol></div></section>
+    <section class="case-section case-limits"><div class="case-section-label" data-reveal><i></i><b>{ui.boundary}</b></div><div class="case-limits-grid"><h2 data-reveal>{c.limitsTitle}</h2><ol>{c.limits.map((item,index)=><li data-reveal><p>{item}</p></li>)}</ol></div></section>
 
-    <section id="evidence" class="case-section case-evidence"><div class="case-evidence-intro" data-reveal><div class="case-section-label"><span>04</span><i></i><b>{ui.evidence}</b></div><h2>{c.evidenceTitle}</h2><p>{c.evidenceIntro}</p></div><div class="case-source-list">{study.sources.map((source,index)=><a href={source.url} target="_blank" rel="noopener" data-reveal><span>0{index+1}</span><b>{source.label}</b><em>{ui.source}</em><i>↗</i></a>)}</div></section>
+    <section id="evidence" class="case-section case-evidence"><div class="case-evidence-intro" data-reveal><div class="case-section-label"><i></i><b>{ui.evidence}</b></div><h2>{c.evidenceTitle}</h2><p>{c.evidenceIntro}</p></div><div class="case-source-list">{study.sources.map((source,index)=><a href={source.url} target="_blank" rel="noopener" data-reveal><b>{source.label}</b><em>{ui.source}</em><i>↗</i></a>)}</div></section>
 
     <section class="case-cta"><div><span>REGIONAL GROWTH DIAGNOSTIC</span><h2>{c.ctaTitle}</h2><p>{c.ctaText}</p></div><a class="v2-button primary" href={url('/regional-growth-diagnostic/')}>{ui.diagnostic}<span>→</span></a></section>
   </div>

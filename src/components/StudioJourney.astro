@@ -1,0 +1,17 @@
+---
+import { studioMotion } from '../data/studioMotion';
+interface Props { lang: string; }
+const { lang } = Astro.props;
+const copy = studioMotion[lang as keyof typeof studioMotion] ?? studioMotion.en;
+const c = copy.chapters[0];
+---
+<section class="journey" id="journey" aria-label={c.line} data-chapters={JSON.stringify(copy.chapters)}>
+<div class="stage" id="stage" data-chapter="0">
+<div class="stage-grid" aria-hidden="true"></div>
+<div class="stage-top"><div class="eyebrow" id="chapter-line">{c.line}</div><div class="stage-indicator"><span id="chapter-name">{c.word}</span><span id="chapter-count">1 / 3</span></div></div>
+<div class="stage-copy"><h1 id="stage-title" set:html={c.title}></h1><p id="stage-desc">{c.desc}</p></div>
+<div class="stage-art" id="scene" aria-hidden="true"><canvas class="canvas" id="qmark"></canvas><div class="wire"><span></span><span></span><span></span></div><div class="fallback">Q</div></div>
+<div class="stage-bottom"><div class="chapter-nav" aria-label={c.line}>{copy.tabs.map((tab, i) => <button type="button" data-chapter-target={i} aria-current={i === 0 ? 'step' : undefined}>{tab}</button>)}</div><a class="stage-cta" href="#architecture">{copy.cta}</a></div>
+<div class="stage-progress" aria-hidden="true"><i id="stage-progress"></i></div>
+</div></section>
+<noscript><style is:inline>.journey{height:auto}.journey .stage{position:relative}.journey .fallback{display:block}.journey .chapter-nav{display:none}</style></noscript>

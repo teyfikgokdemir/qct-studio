@@ -433,3 +433,5 @@
   .market-hub .mh-cta>div>div{gap:24px}
   .market-hub .mh-cta .v2-button{width:100%;min-width:0}
 }
+
+.market-hub .mh-source-stack a{grid-template-columns:minmax(0,1fr) auto}

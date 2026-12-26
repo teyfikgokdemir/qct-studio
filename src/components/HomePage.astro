@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Hero from '../components/Hero.astro';
+import StudioJourney from '../components/StudioJourney.astro';
 import CapabilityMarquee from '../components/CapabilityMarquee.astro';
 import ArchitectureComparison from '../components/ArchitectureComparison.astro';
 import ProjectEstimator from '../components/ProjectEstimator.astro';
@@ -31,6 +32,7 @@ const seo = lang === 'en'
 ---
 <BaseLayout title={seo.title} description={seo.description} image="/qct-studio-og.jpg" lang={lang} isHome={true}>
 <Header slot="header" lang={lang} />
+<StudioJourney lang={lang} />
 <Hero lang={lang} />
 <CapabilityMarquee lang={lang} />
 <ArchitectureComparison lang={lang} />

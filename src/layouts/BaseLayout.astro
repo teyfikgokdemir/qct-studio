@@ -300,8 +300,10 @@ const graphSchema = { '@context': 'https://schema.org', '@graph': graph };
 	{v2Case && <link rel="stylesheet" href="/styles/case-study-v2.css?v=20260722-1" />}
 		<link rel="stylesheet" href="/styles/animations.css?v=20260826-1" />
 		<link rel="stylesheet" href="/styles/utilities.css?v=20261024-elite10" />
+	{isHome && <link rel="stylesheet" href="/styles/studio-3d.css?v=20261226-1" />}
+	{(isHome || routeSlug === 'pricing') && <link rel="stylesheet" href="/styles/studio-alignment.css?v=20261226-1" />}
 </head>
-<body class:list={{ 'v2-body': useV2Foundation }}>
+<body class:list={{ 'v2-body': useV2Foundation, 'qct-v3': isHome, 'qct-pricing': routeSlug === 'pricing' }}>
 	<div id="page" class="site">
 		<a class="skip-link screen-reader-text" href="#primary">{t('Skip to content')}</a>
 
@@ -321,6 +323,9 @@ const graphSchema = { '@context': 'https://schema.org', '@graph': graph };
 	<script src="/scripts/main.js?v=20261024-elite10" is:inline></script>
 	{useV2Foundation && <script src="/scripts/v2-foundation.js?v=20260928-1" is:inline></script>}
 	{v2Diagnostic && <script src="/scripts/diagnostic.js?v=20261003-1" is:inline></script>}
+	{isHome && <script src="/scripts/studio-journey.js?v=20261226-1" defer is:inline></script>}
+	{isHome && <script src="/scripts/studio-scroll.js?v=20261226-1" defer is:inline></script>}
+	{isHome && <script src="/scripts/studio-estimator.js?v=20261226-1" defer is:inline></script>}
 	{isHome && <script is:inline>
 		{String.raw`(()=>{const load=()=>{if(document.querySelector('script[data-qct-home-animations]'))return;const s=document.createElement('script');s.src='/scripts/animations.js?v=20261024-elite10';s.defer=true;s.dataset.qctHomeAnimations='true';document.body.appendChild(s)};if('requestIdleCallback'in window)requestIdleCallback(load,{timeout:1800});else setTimeout(load,900)})()`}
 	</script>}
