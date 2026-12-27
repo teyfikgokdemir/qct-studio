@@ -69,3 +69,8 @@ QCT Studio publishes transparent starting prices rather than fixed universal pro
 Canonical pricing page: https://qctstudio.com/pricing/
 
 Prices are starting points. Third-party software, paid media, payment-provider fees, premium licences, unusual migration, taxes, complex integrations and custom software may require separate scope and pricing.
+
+## Full public discovery directory
+
+- [Full public information and all indexable language routes](https://qctstudio.com/llms-full.txt): Source-built page directory and evidence boundaries.
+- [Read-only ARD discovery manifest](https://qctstudio.com/.well-known/ard.json): A draft-format catalog of informational text resources, not a callable agent or lead-submission API.

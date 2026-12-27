@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run audit:i18n && npm run audit:locale-parity && npm run audit:metadata && astro build && npm run audit:html",
+    "build": "npm run audit:i18n && npm run audit:locale-parity && npm run audit:metadata && astro build && npm run audit:html && node scripts/generate-discovery.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "audit:i18n": "node scripts/audit-translations.mjs",
