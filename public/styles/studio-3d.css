@@ -259,8 +259,9 @@
 }
 @media(prefers-reduced-motion:reduce){.qct-v3 .rack-tabs{display:none}.qct-v3 .rack-sticky{height:auto}.qct-v3 .rack-deck{display:grid;height:auto;flex:auto;gap:12px;padding:0 14px}.qct-v3 .rack-card{height:auto;width:100%;max-width:100%;aspect-ratio:16/11}.qct-v3 .stage-bottom{transition:none}}
 
-/* Native home dock sits over the first scene and keeps its menu. */
-.qct-v3 #masthead{position:absolute!important;top:12px!important;left:0;right:0}
+/* Fixed overlay preserves the first-scene layout and keeps navigation in the viewport. */
+.qct-v3 #masthead{position:fixed!important;top:12px!important;left:0;right:0}
+.qct-v3 #masthead.is-scrolled{top:6px!important}
 .qct-v3 .stage-top{top:clamp(84px,13vh,125px)}
 .qct-v3 #primary{min-width:0}
 .qct-v3 .stage-bottom{padding-inline:0}
