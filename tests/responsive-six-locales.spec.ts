@@ -127,17 +127,20 @@ test('glass navigation: desktop hover expands services, swaps artwork and compac
   await page.keyboard.press('Escape');
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
   await page.mouse.move(1250, 750);
-  await page.mouse.wheel(0, 500);
+  await page.mouse.wheel(0, 760);
   await expect(header).toHaveClass(/is-compact/);
   await expect.poll(async () => Math.round((await header.locator('.qct-dock-capsule').boundingBox())!.y)).toBeLessThanOrEqual(8);
   expect(await page.locator('#primary').evaluate(el => el.getBoundingClientRect().top + scrollY)).toBeCloseTo(primaryY, 0);
-  await page.mouse.wheel(0, -500);
+  await page.mouse.wheel(0, -240);
   await expect(header).not.toHaveClass(/is-compact/);
+  await expect.poll(async () => Math.round((await header.locator('.qct-dock-capsule').boundingBox())!.y)).toBeLessThanOrEqual(8);
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(35);
 });
 
 test('glass navigation: mobile accordion, language switch, real links and escape on an inner page', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await gotoPageReady(page, 'http://127.0.0.1:4321/ro/pricing/');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(391);
   const menu = page.locator('[data-menu-toggle]');
   await menu.click();
   await expect(page.locator('#site-navigation')).toHaveClass(/is-open/);
@@ -147,6 +150,7 @@ test('glass navigation: mobile accordion, language switch, real links and escape
   const link = page.locator('#glass-mobile-service-list a').nth(1);
   await expect(link).toHaveAttribute('href', '/ro/e-commerce/');
   await expect(link.locator('img')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(391);
   await expect(page.locator('.mobile-lang-grid a[href="/sq/pricing/"]')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(menu).toHaveAttribute('aria-expanded', 'false');

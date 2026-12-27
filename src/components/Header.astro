@@ -737,17 +737,20 @@ const services = [
  .qct-dock-capsule {padding:0 12px;border-radius:20px !important;}
  .glass-services-panel {display:none !important;}
  .qct-menu-toggle {border-radius:12px;width:42px;height:42px;}
- .qct-elite-dock .mobile-nav-drawer {position:absolute !important;inset:var(--glass-row) 10px auto 10px !important;width:auto !important;max-width:none !important;max-height:calc(100dvh - var(--glass-row) - 18px) !important;height:auto !important;max-height:calc(100dvh - var(--glass-row) - 18px) !important;padding:0 10px 10px !important;gap:0 !important;border-radius:0 0 20px 20px !important;border:1px solid rgba(187,235,220,.25) !important;border-top:0 !important;background:linear-gradient(125deg,rgba(18,25,30,.94),rgba(13,22,27,.96)) !important;box-shadow:0 22px 50px #0008 !important;opacity:0 !important;visibility:hidden !important;pointer-events:none !important;clip-path:inset(0 0 100% 0 round 0 0 20px 20px);transition:clip-path .36s cubic-bezier(.22,1,.36,1),opacity .18s,visibility 0s .36s !important;z-index:201;overscroll-behavior:contain;overflow-y:auto;}
+ .qct-elite-dock .mobile-nav-drawer {position:absolute !important;inset:var(--glass-row) 10px auto 10px !important;width:auto !important;max-width:none !important;max-height:calc(100dvh - var(--glass-row) - 18px) !important;height:auto !important;min-height:0 !important;padding:0 10px 10px !important;gap:0 !important;border-radius:0 0 20px 20px !important;border:1px solid rgba(187,235,220,.25) !important;border-top:0 !important;background:linear-gradient(125deg,rgba(18,25,30,.94),rgba(13,22,27,.96)) !important;box-shadow:0 22px 50px #0008 !important;opacity:0 !important;visibility:hidden !important;pointer-events:none !important;transform:none !important;clip-path:inset(0 0 100% 0 round 0 0 20px 20px);transition:clip-path .36s cubic-bezier(.22,1,.36,1),opacity .18s,visibility 0s .36s !important;z-index:201;overscroll-behavior:contain;overflow-x:hidden !important;overflow-y:auto !important;}
  .qct-elite-dock .mobile-nav-drawer.is-open {opacity:1 !important;visibility:visible !important;pointer-events:auto !important;clip-path:inset(0 0 0 0 round 0 0 20px 20px);transition-delay:0s !important;}
- .qct-elite-dock .mobile-nav-head {justify-content:flex-end;border:0;padding:5px 0 0;margin:0;}
+ .qct-elite-dock .mobile-nav-head {justify-content:flex-end;border:0;padding:0;margin:0;display:none;}
  .qct-elite-dock .mobile-brand-wrap {display:none;}
  .qct-elite-dock .mobile-nav-close {width:34px;height:34px;border-radius:9px;}
- .qct-elite-dock .mobile-nav-links {gap:3px;padding:3px 0 8px;}
+ .qct-elite-dock .mobile-nav-links {gap:3px;padding:8px 0 8px;flex:0 0 auto !important;min-height:0 !important;overflow:visible !important;}
+ .qct-elite-dock .mobile-nav-drawer .glass-mobile-service-grid a {min-height:48px !important;display:flex !important;align-items:center;gap:6px;padding:5px !important;line-height:1.25 !important;font-size:12px !important;color:#dceee8 !important;font-weight:600 !important;overflow-wrap:normal;word-break:normal;border:0 !important;text-align:left;}
+ .qct-elite-dock .mobile-nav-drawer .glass-mobile-service-grid a img {width:32px;height:32px;flex:0 0 32px;}
+ .qct-elite-dock .mobile-nav-drawer .glass-all-services {font-size:12px !important;min-height:40px !important;padding:8px !important;color:#a6fce0 !important;}
  .qct-elite-dock .mobile-nav-links > li > a {min-height:44px !important;padding:10px 12px !important;font-size:.95rem !important;color:#e1eee9 !important;}
- .qct-elite-dock .mobile-lang-section {padding:8px 0 0;}
+ .qct-elite-dock .mobile-lang-section {padding:8px 0 0;flex:0 0 auto !important;}
  .qct-elite-dock .mobile-lang-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;}
  .qct-elite-dock .mobile-lang-pill {padding:7px !important;border-radius:10px;}
- .qct-elite-dock .mobile-cta-wrap {padding:10px 0 0;}
+ .qct-elite-dock .mobile-cta-wrap {padding:10px 0 0;flex:0 0 auto !important;margin-top:0;}
  .qct-elite-dock .mobile-cta-wrap .qct-pill-cta {border-radius:12px !important;}
 }
 @media (prefers-reduced-motion:reduce) {

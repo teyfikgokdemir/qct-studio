@@ -92,8 +92,8 @@
 		var previousFocus = null;
 
 			var focusable = function () {
-			return navigation ? Array.prototype.slice.call(navigation.querySelectorAll('a[href], button:not([disabled])')).filter(function (el) {
-				return !el.closest('[hidden], [inert]');
+			return navigation ? [menuToggle].concat(Array.prototype.slice.call(navigation.querySelectorAll('a[href], button:not([disabled])'))).filter(function (el) {
+				return !el.closest('[hidden], [inert]') && el.getClientRects().length > 0;
 			}) : [];
 		};
 
@@ -128,7 +128,8 @@
 			syncNavigationAccessibility();
 			document.body.classList.add('has-open-menu');
 			if (backdrop) backdrop.hidden = false;
-			if (closeButton) closeButton.focus();
+			if (closeButton && closeButton.getClientRects().length) closeButton.focus();
+			else { var firstItem = focusable()[0]; if (firstItem) firstItem.focus({ preventScroll: true }); }
 		};
 
 		syncNavigationAccessibility();
