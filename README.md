@@ -5,7 +5,7 @@ Multilingual Astro website for QCT Studio's web engineering, headless commerce a
 - Production: https://qctstudio.com/
 - Runtime: static Astro on Cloudflare Pages, with Cloudflare Functions for server-side diagnostic flows
 - Locales: English (`/`), Albanian (`/sq/`), Macedonian (`/mk/`), Serbian (`/sr/`), Romanian (`/ro/`) and Bulgarian (`/bg/`)
-- Node.js: 22 or newer, using the committed npm lockfile
+- Node.js: 22.23.4 or newer, using the committed npm lockfile
 
 ## Architecture
 
