@@ -93,7 +93,7 @@
 
 			var focusable = function () {
 			return navigation ? Array.prototype.slice.call(navigation.querySelectorAll('a[href], button:not([disabled])')).filter(function (el) {
-				return !el.closest('[hidden]');
+				return !el.closest('[hidden], [inert]');
 			}) : [];
 		};
 
