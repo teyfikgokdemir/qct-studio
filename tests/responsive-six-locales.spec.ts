@@ -53,6 +53,11 @@ for (const lang of locales) {
         await expect(menu).toHaveAttribute('aria-expanded', 'false');
       }
 
+      await page.evaluate(() => window.scrollTo({ top: innerHeight + 36, behavior: 'instant' }));
+      const capsule = page.locator('#masthead .qct-dock-capsule');
+      await expect(page.locator('#masthead')).toHaveClass(/is-scrolled/);
+      await expect.poll(async () => Math.round((await capsule.boundingBox())!.y)).toBe(6);
+      await expect(capsule).toBeInViewport({ ratio: 0.95 });
       expect(errors).toEqual([]);
       await context.close();
     }
@@ -80,6 +85,12 @@ for (const lang of locales) {
         content: document.documentElement.scrollWidth,
       }));
       expect(overflow.content).toBeLessThanOrEqual(overflow.viewport + 1);
+      if (route === '/pricing/') {
+        await page.evaluate(() => window.scrollTo({ top: innerHeight + 36, behavior: 'instant' }));
+        const capsule = page.locator('#masthead .qct-dock-capsule');
+        await expect.poll(async () => Math.round((await capsule.boundingBox())!.y)).toBe(6);
+        await expect(capsule).toBeInViewport({ ratio: 0.95 });
+      }
     });
   }
 }
@@ -129,11 +140,11 @@ test('glass navigation: desktop hover expands services, swaps artwork and compac
   await page.mouse.move(1250, 750);
   await page.mouse.wheel(0, 760);
   await expect(header).toHaveClass(/is-compact/);
-  await expect.poll(async () => Math.round((await header.locator('.qct-dock-capsule').boundingBox())!.y)).toBeLessThanOrEqual(8);
+  await expect.poll(async () => Math.round((await header.locator('.qct-dock-capsule').boundingBox())!.y)).toBe(6);
   expect(await page.locator('#primary').evaluate(el => el.getBoundingClientRect().top + scrollY)).toBeCloseTo(primaryY, 0);
   await page.mouse.wheel(0, -240);
   await expect(header).not.toHaveClass(/is-compact/);
-  await expect.poll(async () => Math.round((await header.locator('.qct-dock-capsule').boundingBox())!.y)).toBeLessThanOrEqual(8);
+  await expect.poll(async () => Math.round((await header.locator('.qct-dock-capsule').boundingBox())!.y)).toBe(6);
   expect(await page.evaluate(() => scrollY)).toBeGreaterThan(35);
 });
 
