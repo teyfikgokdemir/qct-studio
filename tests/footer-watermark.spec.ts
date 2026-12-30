@@ -14,6 +14,7 @@ for (const locale of locales) {
       const words = track.locator('span');
       await expect(layer).toHaveAttribute('aria-hidden', 'true');
       await expect(layer).toHaveCSS('position', 'absolute');
+      await expect(layer).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
       await expect(layer).toHaveCSS('pointer-events', 'none');
       await expect(words).toHaveText(['QCT STUDIO', 'QCT STUDIO']);
       await expect(track).toHaveCSS('animation-duration', '30s');
