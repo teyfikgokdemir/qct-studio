@@ -17,7 +17,7 @@ for (const locale of locales) {
       await expect(layer).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
       await expect(layer).toHaveCSS('pointer-events', 'none');
       await expect(words).toHaveText(['QCT STUDIO', 'QCT STUDIO']);
-      await expect(track).toHaveCSS('animation-duration', '30s');
+      await expect(track).toHaveCSS('animation-duration', '22s');
       await expect(track).toHaveCSS('animation-iteration-count', 'infinite');
       await expect(track).toHaveCSS('animation-timing-function', 'linear');
       const geometry = await track.evaluate((element) => {
@@ -25,9 +25,9 @@ for (const locale of locales) {
         animation.pause();
         animation.currentTime = 0;
         const start = element.getBoundingClientRect().x;
-        animation.currentTime = 15_000;
+        animation.currentTime = 11_000;
         const middle = element.getBoundingClientRect().x;
-        animation.currentTime = 29_999;
+        animation.currentTime = 21_999;
         const end = element.getBoundingClientRect().x;
         const children = Array.from(element.children, (child) => child.getBoundingClientRect().width);
         return { children, start, middle, end };
