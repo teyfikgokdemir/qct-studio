@@ -84,8 +84,7 @@ const deskCta: Record<string, string> = {
 <footer id="colophon" class="site-footer site-footer--editorial">
   <div class="site-footer__marquee" aria-hidden="true">
     <div class="site-footer__marquee-track">
-      <span>QCT STUDIO</span><span>HIGH-PERFORMANCE WEB</span><span>SUB-SECOND HEADLESS</span><span>DYNAMIC SEO</span>
-      <span>QCT STUDIO</span><span>HIGH-PERFORMANCE WEB</span><span>SUB-SECOND HEADLESS</span><span>DYNAMIC SEO</span>
+      <span>QCT STUDIO</span><span>QCT STUDIO</span>
     </div>
   </div>
 
@@ -248,31 +247,32 @@ const deskCta: Record<string, string> = {
   pointer-events: none;
 }
 
+/* Decorative, clipped brand watermark; stays behind every footer control. */
 .site-footer__marquee {
-  height: clamp(3.2rem, 5vw, 4.5rem);
-  display: flex;
-  align-items: center;
+  position: absolute;
+  z-index: 0;
+  inset-inline: 0;
+  bottom: 12%;
   overflow: hidden;
   pointer-events: none;
   user-select: none;
-  background: rgba(255, 255, 255, 0.015);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .site-footer__marquee-track {
   display: flex;
   width: max-content;
-  gap: clamp(2rem, 4vw, 4rem);
-  animation: qctFooterMarquee 50s linear infinite;
+  animation: qctFooterMarquee 30s linear infinite;
 }
 
 .site-footer__marquee span {
-  color: rgba(255, 255, 255, 0.25);
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4);
-  font-size: clamp(1.8rem, 3.5vw, 3.2rem);
+  flex: none;
+  min-width: 100vw;
+  padding-inline-end: 6vw;
+  color: rgba(255, 255, 255, 0.055);
+  font-size: clamp(5rem, 16vw, 18rem);
   font-weight: 850;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   white-space: nowrap;
 }
 
@@ -636,12 +636,6 @@ const deskCta: Record<string, string> = {
 }
 
 @media (max-width: 620px) {
-  .site-footer__marquee {
-    height: 3rem;
-  }
-  .site-footer__marquee span {
-    font-size: 1.8rem;
-  }
   .footer-editorial {
     padding-top: 2rem;
   }
@@ -667,6 +661,9 @@ const deskCta: Record<string, string> = {
 @media (prefers-reduced-motion: reduce) {
   .site-footer__marquee-track {
     animation: none;
+  }
+  .site-footer__marquee span + span {
+    display: none;
   }
 }
 </style>
