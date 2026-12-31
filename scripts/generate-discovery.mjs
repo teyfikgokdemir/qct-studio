@@ -135,7 +135,7 @@ const resources = [
     description: 'Read-only public studio scope and canonical directory of all built indexable language variants; no callable agent or submission function.',
     representativeQueries: ['Find QCT Studio’s public service pages in Albanian', 'Where are the QCT Studio regional growth and English insights pages?', 'Which studio pages explain pricing and evidence boundaries?'],
     tags: ['public-information', 'multilingual', 'website-directory'],
-    metadata: { resourceKind: 'informational-document', readOnly: true, accessMethod: 'GET', callableAgent: false, locales: Object.keys(langs) },
+    metadata: { resourceKind: 'informational-document', readOnly: true, accessMethod: 'GET', callableAgent: false, locales: Object.keys(langs).join(',') },
   },
   {
     identifier: 'urn:air:qctstudio.com:resources:llms',
@@ -158,9 +158,13 @@ const resources = [
     metadata: { resourceKind: 'informational-document', readOnly: true, accessMethod: 'GET', callableAgent: false },
   },
 ];
-const manifest = { entries: resources, metadata: { conformanceProfile: 'draft-bu-dawn-ard-discovery-00', publisher: SITE, purpose: 'Read-only discovery documents. No callable agent, MCP server, A2A agent, registry or lead-submission endpoint is advertised.' } };
+const manifest = { specVersion: '0.91', entries: resources, metadata: { conformanceProfile: 'draft-bu-dawn-ard-discovery-00', publisher: SITE, purpose: 'Read-only discovery documents. No callable agent, MCP server, A2A agent, registry or lead-submission endpoint is advertised.' } };
 assert.equal(new Set(resources.map((r) => r.identifier)).size, resources.length);
 for (const resource of resources) {
+  for (const [key, value] of Object.entries(resource.metadata)) {
+    assert.ok(value === null || ['string', 'number', 'boolean'].includes(typeof value),
+      `ARD metadata must be scalar: ${resource.identifier}.${key}`);
+  }
   assert.match(resource.identifier, /^urn:air:qctstudio\.com:[a-z][a-z0-9-]*:[a-z][a-z0-9-]*$/);
   assert.ok(resource.displayName && resource.type === 'text/plain' && resource.url && !('data' in resource));
   assert.ok(resource.representativeQueries.length >= 2 && resource.representativeQueries.length <= 5);
