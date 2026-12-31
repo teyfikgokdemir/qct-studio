@@ -126,43 +126,70 @@ lines.push('## Existing machine-readable resources', '', `- Short information fi
 const full = lines.join('\n');
 writeFileSync(path.join(DIST, 'llms-full.txt'), full);
 
+const skillType = 'application/agent-skills+md';
 const resources = [
   {
     identifier: 'urn:air:qctstudio.com:resources:llms-full',
     displayName: 'QCT Studio full public information directory',
-    type: 'text/plain',
-    url: `${SITE}/llms-full.txt`,
+    type: skillType,
+    url: `${SITE}/skills/find-localized-pages/SKILL.md`,
+    source: '/llms-full.txt',
+    instructions: 'Match the requested language and topic to directory entries. Check the canonical page before quoting it. If no translation is listed, say so.',
     description: 'Read-only public studio scope and canonical directory of all built indexable language variants; no callable agent or submission function.',
     representativeQueries: ['Find QCT Studio’s public service pages in Albanian', 'Where are the QCT Studio regional growth and English insights pages?', 'Which studio pages explain pricing and evidence boundaries?'],
     tags: ['public-information', 'multilingual', 'website-directory'],
-    metadata: { resourceKind: 'informational-document', readOnly: true, accessMethod: 'GET', callableAgent: false, locales: Object.keys(langs) },
+    metadata: { resourceKind: 'read-only-skill', readOnly: true, accessMethod: 'GET', callableAgent: false, locales: Object.keys(langs).join(',') },
   },
   {
     identifier: 'urn:air:qctstudio.com:resources:llms',
     displayName: 'QCT Studio short public information index',
-    type: 'text/plain',
-    url: `${SITE}/llms.txt`,
+    type: skillType,
+    url: `${SITE}/skills/lookup-services/SKILL.md`,
+    source: '/llms.txt',
+    instructions: 'Select the relevant service or market link. Summarize its published scope and cite the page. Do not infer prices or delivery guarantees.',
     description: 'Read-only public information and selected canonical service, market, contact and evidence links.',
     representativeQueries: ['What services are described by QCT Studio?', 'Which markets does QCT Studio discuss?'],
     tags: ['public-information', 'service-directory'],
-    metadata: { resourceKind: 'informational-document', readOnly: true, accessMethod: 'GET', callableAgent: false },
+    metadata: { resourceKind: 'read-only-skill', readOnly: true, accessMethod: 'GET', callableAgent: false },
   },
   {
     identifier: 'urn:air:qctstudio.com:resources:fact-sheet',
     displayName: 'QCT Studio public fact sheet',
-    type: 'text/plain',
-    url: `${SITE}/ai-fact-sheet.txt`,
+    type: skillType,
+    url: `${SITE}/skills/verify-studio-facts/SKILL.md`,
+    source: '/ai-fact-sheet.txt',
+    instructions: 'Check the review date and compare the requested fact with the current official page. Cite both sources and flag any discrepancy.',
     description: 'Read-only dated identity, language and service summary. Current canonical pages govern mutable facts.',
     representativeQueries: ['Where is the QCT Studio public fact sheet?', 'What language variants are available on QCT Studio’s website?'],
     tags: ['public-information', 'fact-sheet'],
-    metadata: { resourceKind: 'informational-document', readOnly: true, accessMethod: 'GET', callableAgent: false },
+    metadata: { resourceKind: 'read-only-skill', readOnly: true, accessMethod: 'GET', callableAgent: false },
   },
-];
-const manifest = { entries: resources, metadata: { conformanceProfile: 'draft-bu-dawn-ard-discovery-00', publisher: SITE, purpose: 'Read-only discovery documents. No callable agent, MCP server, A2A agent, registry or lead-submission endpoint is advertised.' } };
+].map(({ source, instructions, ...entry }) => {
+  const directory = path.dirname(new URL(entry.url).pathname).slice(1);
+  const name = path.basename(directory);
+  assert.ok(existsSync(path.join(DIST, source)));
+  mkdirSync(path.join(DIST, directory), { recursive: true });
+  const markdown = [
+    '---',
+    `name: ${name}`,
+    `description: ${JSON.stringify(entry.description)}`,
+    '---', '', `# ${entry.displayName}`, '',
+    `1. Read [the official source](${SITE}${source}).`,
+    `2. ${instructions}`,
+    '3. Use public information only. Do not submit forms or send personal data.', '',
+  ].join('\n');
+  writeFileSync(path.join(DIST, directory, 'SKILL.md'), markdown);
+  return entry;
+});
+const manifest = { specVersion: '0.91', entries: resources, metadata: { conformanceProfile: 'draft-bu-dawn-ard-discovery-00', publisher: SITE, purpose: 'Read-only discovery documents. No callable agent, MCP server, A2A agent, registry or lead-submission endpoint is advertised.' } };
 assert.equal(new Set(resources.map((r) => r.identifier)).size, resources.length);
 for (const resource of resources) {
+  for (const [key, value] of Object.entries(resource.metadata)) {
+    assert.ok(value === null || ['string', 'number', 'boolean'].includes(typeof value),
+      `ARD metadata must be scalar: ${resource.identifier}.${key}`);
+  }
   assert.match(resource.identifier, /^urn:air:qctstudio\.com:[a-z][a-z0-9-]*:[a-z][a-z0-9-]*$/);
-  assert.ok(resource.displayName && resource.type === 'text/plain' && resource.url && !('data' in resource));
+  assert.ok(resource.displayName && resource.type === skillType && resource.url && !('data' in resource));
   assert.ok(resource.representativeQueries.length >= 2 && resource.representativeQueries.length <= 5);
   const url = new URL(resource.url);
   assert.equal(url.origin, SITE);
