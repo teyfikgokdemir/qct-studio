@@ -167,3 +167,45 @@ test('glass navigation: mobile accordion, language switch, real links and escape
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await expect(menu).toBeFocused();
 });
+
+for (const lang of locales) {
+  test(`${lang}: mobile HUD spacing and stable scroll-linked card geometry`, async ({ page }) => {
+    await page.setViewportSize({width:390,height:844});
+    await gotoPageReady(page, `http://127.0.0.1:4321${localPath(lang)}`);
+    const footer = page.locator('.hud-box__footer');
+    await expect(footer).toHaveCSS('flex-direction', 'column');
+    await footer.scrollIntoViewIfNeeded();
+    const spacing = await footer.evaluate(el => {
+      const a = el.querySelector('.hud-footer-stack')!.getBoundingClientRect();
+      const b = el.querySelector('.hud-footer-hash')!.getBoundingClientRect();
+      return {gap: b.top - a.bottom, alignment: Math.abs(a.left - b.left)};
+    });
+    expect(spacing.gap).toBeGreaterThanOrEqual(6);
+    expect(spacing.alignment).toBeLessThan(2);
+    const entries = await page.evaluate(async () => {
+      const tick = () => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+      const results = [];
+      for (const selector of ['.elite-prob-card', '.elite-service-card', '.qct-insights-elite article']) {
+        const card = document.querySelector<HTMLElement>(selector)!;
+        window.scrollTo({top: card.getBoundingClientRect().top+scrollY-innerHeight+Math.min(card.offsetHeight,innerHeight)*.4,behavior:'instant'});
+        await tick(); await tick();
+        await new Promise(resolve => setTimeout(resolve, 900));
+        const sample = () => ({top:card.getBoundingClientRect().top, entry:Number(card.style.getPropertyValue('--entry')), scroll:scrollY});
+        const before = sample();
+        const samples = [];
+        for(let i=0;i<8;i++){window.dispatchEvent(new Event('scroll'));await tick();samples.push(sample());}
+        results.push({selector,before,samples});
+      }
+      return results;
+    });
+    for(const result of entries) {
+      expect(result.before.entry).toBeGreaterThan(0);
+      expect(result.before.entry).toBeLessThan(1);
+      for(const sample of result.samples){
+        expect(sample.scroll).toBe(result.before.scroll);
+        expect(Math.abs(sample.entry-result.before.entry)).toBeLessThan(0.001);
+        expect(Math.abs(sample.top-result.before.top)).toBeLessThan(1);
+      }
+    }
+  });
+}
