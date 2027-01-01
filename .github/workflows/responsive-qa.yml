@@ -23,6 +23,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium webkit
       - name: Run responsive QA
         run: npx playwright test tests/responsive-six-locales.spec.ts tests/v2-home.spec.ts tests/market-hubs.spec.ts tests/footer-watermark.spec.ts
+      - run: npm run build
+      - name: Verify PWA with Chromium and WebKit
+        run: node scripts/audit-pwa.mjs
