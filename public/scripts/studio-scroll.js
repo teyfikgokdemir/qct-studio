@@ -6,14 +6,29 @@
  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{document.body.classList.toggle(e.target.id==='stage'?'is-journey-visible':'is-rack-visible',e.isIntersecting)}),{threshold:0.35});
  const stage=document.getElementById('stage');if(stage)observer.observe(stage);observer.observe(sticky);
  const clamp=n=>Math.max(0,Math.min(1,n));
+ // offsetTop/offsetHeight are layout metrics, not the bounds of the animated
+ // transform. This breaks the feedback loop when a mobile card reads its own tilt.
+ function layoutTop(el){
+  let top=0;
+  for(let node=el;node;node=node.offsetParent){top+=node.offsetTop;if(node!==el)top+=node.clientTop}
+  return top;
+ }
  let scheduled=false,selected=-1;
  function frame(){
   scheduled=false;
-  const h=innerHeight;
-  for(const el of entries){const r=el.getBoundingClientRect();const enter=clamp((h-r.top)/(Math.min(r.height,h)*.8));el.style.setProperty('--entry',reduce.matches?'1':enter.toFixed(4))}
-  if(reduce.matches){cards.forEach(c=>{c.style.transform='';c.style.opacity='';c.style.pointerEvents='';c.removeAttribute('tabindex')});return}
-  const r=rack.getBoundingClientRect();
-  const progress=clamp((parseFloat(getComputedStyle(sticky).top)-r.top)/Math.max(1,r.height-sticky.offsetHeight));
+  const isMobile=mobile.matches, reduced=reduce.matches, y=scrollY;
+  // The stage uses 100svh; its stable height is not affected by the mobile toolbar.
+  const h=isMobile?(stage?.offsetHeight||document.documentElement.clientHeight):innerHeight;
+  // Read all geometry before writing any CSS variables to avoid layout thrashing.
+  const values=entries.map(el=>{
+   if(reduced)return '1';
+   const r=isMobile?{top:layoutTop(el)-y,height:el.offsetHeight}:el.getBoundingClientRect();
+   return clamp((h-r.top)/Math.max(1,Math.min(r.height,h)*.8)).toFixed(4);
+  });
+  const r=reduced?null:rack.getBoundingClientRect();
+  const progress=reduced?0:clamp((parseFloat(getComputedStyle(sticky).top)-r.top)/Math.max(1,r.height-sticky.offsetHeight));
+  entries.forEach((el,i)=>{if(el.style.getPropertyValue('--entry')!==values[i])el.style.setProperty('--entry',values[i])});
+  if(reduced){cards.forEach(c=>{c.style.transform='';c.style.opacity='';c.style.pointerEvents='';c.removeAttribute('tabindex')});return}
   const position=progress*(cards.length-1);const current=Math.round(position);
   rack.style.setProperty('--rack-progress',progress.toFixed(4));
   cards.forEach((card,i)=>{
